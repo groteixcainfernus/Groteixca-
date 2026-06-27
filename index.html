@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Groteixca — artefatos bioorgânicos, tatuagem e universo transmídia. Bestiário vivo de outro território.">
+<title>GROTEIXCA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #05030a;
+  --bio: #40d060;
+  --bio-dark: #0a2010;
+  --sombra: #8060c0;
+  --sombra-dark: #1a0838;
+  --carne: #d03060;
+  --carne-dark: #4a0820;
+  --luz: #e0b040;
+  --osso: #d8d0bc;
+  --texto: #7a7868;
+  --linha: #0e0c10;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--texto);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--linha);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 10%, rgba(64,208,96,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 70% at 10% 80%, rgba(128,96,192,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(208,48,96,0.03) 0%, transparent 70%);
+  animation: respirar 20s ease-in-out infinite;
+}
+
+@keyframes respirar {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.hero-grade {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(64,208,96,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(64,208,96,0.018) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-conteudo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 80px 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 7px;
+  color: #2a1a20;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-titulo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(52px, 12vw, 128px);
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -4px;
+  color: var(--osso);
+  margin-bottom: 32px;
+}
+
+.hero-titulo .acento {
+  color: var(--bio);
+  display: block;
+}
+
+.hero-epigrafe {
+  font-style: italic;
+  font-size: 15px;
+  color: #4a4438;
+  max-width: 520px;
+  line-height: 1.9;
+  border-left: 1px solid #1a1020;
+  padding-left: 20px;
+  margin-bottom: 40px;
+}
+
+.hero-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 13px 28px;
+  border: 1px solid;
+  transition: all 0.3s;
+  display: inline-block;
+  cursor: pointer;
+  background: none;
+}
+
+.btn-bio {
+  border-color: rgba(64,208,96,0.3);
+  color: var(--bio);
+}
+.btn-bio:hover {
+  background: rgba(64,208,96,0.08);
+  border-color: var(--bio);
+}
+
+.btn-fantasma {
+  border-color: #1a1020;
+  color: #3a3030;
+}
+.btn-fantasma:hover {
+  border-color: #3a2840;
+  color: var(--sombra);
+}
+
+.hero-scroll {
+  padding: 24px 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #080610;
+}
+
+.scroll-linha {
+  height: 1px;
+  flex: 1;
+  max-width: 80px;
+  background: linear-gradient(90deg, transparent, rgba(128,96,192,0.3), transparent);
+  animation: pulsar 4s ease-in-out infinite;
+}
+
+@keyframes pulsar {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.scroll-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 7px;
+  letter-spacing: 5px;
+  color: #1a1020;
+  text-transform: uppercase;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(5,3,10,0.97);
+  backdrop-filter: blur(8px);
+  padding: 0 64px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #08060e;
+  overflow-x: auto;
+}
+
+nav a {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #2a2030;
+  text-decoration: none;
+  padding: 16px 16px;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+  transition: all 0.25s;
+}
+
+nav a:hover {
+  color: var(--bio);
+  border-bottom-color: rgba(64,208,96,0.3);
+}
+
+.secao {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 96px 64px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.secao-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.secao-titulo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 4vw, 36px);
+  color: var(--osso);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 32px;
+}
+
+.secao-titulo em {
+  font-style: normal;
+}
+
+p.corpo {
+  font-size: 15px;
+  color: #5a5848;
+  line-height: 1.95;
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+
+.destaque {
+  border-left: 2px solid;
+  padding: 18px 22px;
+  margin: 24px 0;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+#catalogo .secao-tag { color: var(--sombra); }
+#catalogo .secao-titulo em { color: var(--bio); }
+#catalogo .destaque {
+  border-color: var(--sombra-dark);
+  color: #6040a0;
+}
+
+.artefatos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px;
+  margin: 32px 0;
+}
+
+.artefato-card {
+  background: #07040c;
+  border: 1px solid #120a18;
+  transition: border-color 0.3s;
+  overflow: hidden;
+}
+
+.artefato-card:hover { border-color: rgba(128,96,192,0.4); }
+
+.artefato-img {
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #04020a;
+}
+
+.artefato-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artefato-corpo {
+  padding: 18px 20px;
+}
+
+.artefato-tipo {
+  font-family: 'Syne', sans-serif;
+  font-size: 7px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #2a1838;
+  margin-bottom: 8px;
+}
+
+.artefato-nome {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--osso);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.artefato-lore {
+  font-style: italic;
+  font-size: 12px;
+  color: #5a4868;
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+
+.artefato-preco {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--osso);
+}
+
+.catalogo-cta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.catalogo-contagem {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: #2a2030;
+  text-transform: uppercase;
+}
+
+#tatuagem .secao-tag { color: var(--carne); }
+#tatuagem .secao-titulo em { color: var(--carne); }
+#tatuagem .destaque {
+  border-color: var(--carne-dark);
+  color: #a04060;
+}
+
+.ritual-bloco {
+  border: 1px solid #1e0a14;
+  background: #0a0508;
+  margin-bottom: 2px;
+  padding: 28px;
+}
+
+.ritual-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ritual-nome {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--osso);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ritual-tecnica {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #6a2838;
+  border: 1px solid #2a1018;
+  padding: 4px 10px;
+}
+
+.ritual-artista {
+  font-style: italic;
+  font-size: 13px;
+  color: #6a5050;
+  margin-bottom: 14px;
+}
+
+.ritual-texto {
+  font-size: 14px;
+  color: #6a5858;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.tatuagem-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 28px 0;
+}
+
+.tat-bloco {
+  padding: 24px;
+}
+
+.tat-bloco-a {
+  background: #0d0508;
+  border: 1px solid #1e0a14;
+}
+
+.tat-bloco-b {
+  background: #080508;
+  border: 1px solid #140810;
+}
+
+.tat-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  color: #4a1828;
+}
+
+.tat-lista {
+  list-style: none;
+}
+
+.tat-lista li {
+  padding: 9px 0;
+  border-bottom: 1px solid #180810;
+  font-size: 14px;
+  color: #6a4858;
+  display: flex;
+  gap: 12px;
+  line-height: 1.6;
+}
+
+.tat-lista li::before {
+  content: '—';
+  color: #3a1020;
+  flex-shrink: 0;
+}
+
+.tat-contato {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#registros .secao-tag { color: var(--luz); }
+#registros .secao-titulo em { color: var(--luz); }
+#registros .destaque {
+  border-color: #3a2808;
+  color: #907040;
+}
+
+.registro-destaque {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2px;
+  border: 1px solid #1c1408;
+  margin: 28px 0;
+  overflow: hidden;
+}
+
+.registro-destaque-img {
+  background: #0a0804;
+  overflow: hidden;
+}
+
+.registro-destaque-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 280px;
+}
+
+.registro-destaque-corpo {
+  background: #0a0804;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.registro-destaque-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #5a3818;
+  margin-bottom: 10px;
+}
+
+.registro-destaque-nome {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--osso);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.registro-destaque-desc {
+  font-size: 14px;
+  color: #6a5a3a;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.registro-destaque-nota {
+  font-style: italic;
+  font-size: 12px;
+  color: #5a4828;
+  border-left: 2px solid #3a2808;
+  padding-left: 14px;
+  margin-bottom: 18px;
+}
+
+.registros-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2px;
+  margin: 2px 0 28px;
+}
+
+.registro-card {
+  background: #0a0804;
+  border: 1px solid #120e08;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+.registro-card:hover { border-color: #2a2010; }
+
+.registro-card-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: #060604;
+}
+
+.registro-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.registro-card-corpo {
+  padding: 18px 20px;
+}
+
+.registro-card-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 7px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #2a2010;
+  margin-bottom: 8px;
+}
+
+.registro-card-nome {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--osso);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.registro-card-desc {
+  font-size: 12px;
+  color: #5a5040;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.registros-nota {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: #1a1810;
+  text-transform: uppercase;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #0c0a08;
+}
+
+#contato .secao-tag { color: var(--bio); }
+#contato .secao-titulo em { color: var(--bio); }
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px;
+  margin: 28px 0;
+}
+
+.contato-bloco {
+  background: #060a06;
+  border: 1px solid #0a1a0a;
+  padding: 24px;
+  transition: border-color 0.3s;
+}
+
+.contato-bloco:hover { border-color: rgba(64,208,96,0.25); }
+
+.contato-tipo {
+  font-family: 'Syne', sans-serif;
+  font-size: 7px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #1a3018;
+  margin-bottom: 10px;
+}
+
+.contato-valor {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--osso);
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+
+.contato-desc {
+  font-size: 12px;
+  color: #4a5840;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.contato-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+#nucleo {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 64px;
+  background: radial-gradient(ellipse at center, #0a0414 0%, var(--void) 70%);
+  position: relative;
+}
+
+.frase-nucleo {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(18px, 3.5vw, 28px);
+  color: var(--osso);
+  max-width: 560px;
+  line-height: 1.65;
+}
+
+.frase-nucleo span {
+  color: var(--bio);
+  display: block;
+  margin-top: 8px;
+}
+
+.frase-nucleo em {
+  color: var(--carne);
+  font-style: normal;
+}
+
+footer {
+  padding: 48px 64px;
+  text-align: center;
+  border-top: 1px solid var(--linha);
+}
+
+.footer-marca {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 7px;
+  color: #14101a;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.footer-nota {
+  font-style: italic;
+  font-size: 12px;
+  color: #1e1820;
+  margin-bottom: 16px;
+}
+
+.footer-redes {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.footer-rede {
+  font-family: 'Syne', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #2a2030;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.footer-rede:hover { color: var(--sombra); }
+
+@media (max-width: 640px) {
+  .hero-conteudo, .hero-scroll { padding: 48px 24px; }
+  nav { padding: 0 24px; }
+  .secao { padding: 72px 24px; }
+  #nucleo { padding: 72px 24px; }
+  footer { padding: 40px 24px; }
+  .tatuagem-info-grid { grid-template-columns: 1fr; }
+  .hero-acoes { flex-direction: column; }
+  .artefatos-grid { grid-template-columns: 1fr 1fr; }
+  .registro-destaque { grid-template-columns: 1fr; }
+  .registro-destaque-img img { min-height: 220px; }
+}
+
+@media (max-width: 380px) {
+  .artefatos-grid { grid-template-columns: 1fr; }
+}
+
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: #1a0830; }
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grade"></div>
+
+  <div class="hero-conteudo">
+    <div class="hero-tag">Universo transmídia — Niterói, Brasil — Documento vivo</div>
+    <h1 class="hero-titulo">
+      Grote
+      <span class="acento">ixca</span>
+    </h1>
+    <p class="hero-epigrafe">
+      Monstrualizamos acessórios, roupas, itens de decoração — e, se você quiser, sua própria pele. Bestiário de artefatos de outro território. Cada peça carrega partículas de uma energia ancestral. Escolhem quem as carrega.
+    </p>
+    <div class="hero-acoes">
+      <a href="catalogo.html" class="btn btn-bio">Ver catálogo completo</a>
+      <a href="#contato" class="btn btn-fantasma">Entrar em contato</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-linha"></span>
+    <span class="scroll-label">artefatos · tatuagem · registros</span>
+    <span class="scroll-linha"></span>
+  </div>
+</section>
+
+<nav>
+  <a href="#catalogo">I · Artefatos</a>
+  <a href="#tatuagem">II · Tatuagem</a>
+  <a href="#registros">III · Registros</a>
+  <a href="#contato">IV · Contato</a>
+</nav>
+
+<section class="secao" id="catalogo">
+  <div class="secao-tag" style="color:var(--sombra);">Bestiário oficial — 50 espécimes catalogados</div>
+  <h2 class="secao-titulo" style="color:var(--osso);">Arte<em style="color:var(--bio);">fatos</em></h2>
+
+  <p class="corpo">Bijuteria, objetos e vestuário feitos em biscuit artesanal, tinta e verniz. Cada peça é única — quando esgota, não volta. Alguns brilham na luz negra.</p>
+
+  <div class="destaque" style="border-color:var(--sombra-dark);color:#6040a0;">
+    Os artefatos não são decoração. Se cai sem motivo aparente — está trabalhando. Se some e reaparece — o ambiente mudou.
+  </div>
+
+  <div class="artefatos-grid">
+
+    <div class="artefato-card">
+      <div class="artefato-img"><img src="imgs/sorriso-torto-entre-dimensoes.jpg" alt="Sorriso Torto entre Dimensões" loading="lazy"></div>
+      <div class="artefato-corpo">
+        <div class="artefato-tipo">Brinco · GRX-001</div>
+        <div class="artefato-nome">Sorriso Torto entre Dimensões</div>
+        <div class="artefato-lore">Fluorescente. Observa pelas frestas entre dimensões. Neon, estranho e encantado na medida errada.</div>
+        <div class="artefato-preco">R$50</div>
+      </div>
+    </div>
+
+    <div class="artefato-card">
+      <div class="artefato-img"><img src="imgs/espelho-zoiudo-frente.jpg" alt="Espelho Zoiudo" loading="lazy"></div>
+      <div class="artefato-corpo">
+        <div class="artefato-tipo">Espelho · GRX-043</div>
+        <div class="artefato-nome">Espelho Zoiudo</div>
+        <div class="artefato-lore">Listras de outro mundo na frente. No verso, um olho que nunca fecha. Não é decoração — é vigilância.</div>
+        <div class="artefato-preco">R$100</div>
+      </div>
+    </div>
+
+    <div class="artefato-card">
+      <div class="artefato-img"><img src="imgs/saia-kaos-frente.jpg" alt="Saia Kaos" loading="lazy"></div>
+      <div class="artefato-corpo">
+        <div class="artefato-tipo">Vestuário · GRX-049</div>
+        <div class="artefato-nome">Saia Kaos</div>
+        <div class="artefato-lore">Jeans amarelo rasgado pela própria tinta. A palavra se repete dos dois lados — não como discurso, como sintoma.</div>
+        <div class="artefato-preco">R$180</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="catalogo-cta">
+    <a href="catalogo.html" class="btn btn-bio">Ver todos os 50 artefatos</a>
+    <span class="catalogo-contagem">Bijuteria · Relíquias · Vestuário</span>
+  </div>
+</section>
+
+<section class="secao" id="tatuagem">
+  <div class="secao-tag" style="color:var(--carne);">Dois rituais, duas mãos</div>
+  <h2 class="secao-titulo" style="color:var(--osso);">Tatua<em style="color:var(--carne);">gem</em></h2>
+
+  <p class="corpo">A Groteixca oferece dois rituais de tatuagem diferentes — cada um conduzido por uma artista, com técnica e processo próprios. "Rasgar o RG" também é um serviço: tatuagem como ruptura com quem você foi até aqui.</p>
+
+  <div class="ritual-bloco">
+    <div class="ritual-header">
+      <span class="ritual-nome">Kore Cardozo</span>
+      <span class="ritual-tecnica">Máquina · Magia do Caos</span>
+    </div>
+    <div class="ritual-artista">@travatatua_ttt — mais de 13 anos de carreira</div>
+    <div class="ritual-texto">Oi, me chamo Kore, travatatua e venho falar um pouco sobre as construções e projetos que crio.
+Pra mim, todo mundo é um universo paralelo, que coexiste entre realidades, e fazer parte de algumas histórias como ferramenta transformadora é o meu objetivo principal.
+A todes que me procuram trago um processo específico e dedicado a cada caso.
+Meu projeto principal deriva-se da Magia do Caos, onde crio símbolos, movimentos e escritas que traduzem e emanam intenções, afim de criar certos amuletos que podem ser vistos e usados pra reforçar certezas e energias na sua vida.
+Toda energia natural é bem-vinda, mas precisa ser respeitada.
+A tatuagem em si e todo seu processo tem um poder de mudar a nossa vida.</div>
+  </div>
+
+  <div class="ritual-bloco">
+    <div class="ritual-header">
+      <span class="ritual-nome">Luar Maia</span>
+      <span class="ritual-tecnica">Handpoke · Sem máquina</span>
+    </div>
+    <div class="ritual-artista">criadore da Groteixca</div>
+    <div class="ritual-texto">Luar experimenta a pele como uma extensão da sua expressão artística. Constrói esse ritual através da tatuagem de handpoke, onde se cria uma conexão entre o momento presente, a pele, a dor, o processo e a arte. O handpoke é uma técnica feita sem uso de máquina — ponto por ponto, à mão.</div>
+  </div>
+
+  <div class="destaque" style="border-color:var(--carne-dark);color:#a04060;">
+    Para construção de projetos de tatuagem, entre em contato. Cada peça é pensada a partir do que você traz — não existe tatuagem de catálogo aqui.
+  </div>
+
+  <div class="tatuagem-info-grid">
+    <div class="tat-bloco tat-bloco-a">
+      <div class="tat-label">Locais de sessão</div>
+      <ul class="tat-lista">
+        <li>Niterói, RJ</li>
+        <li>Rio de Janeiro — Centro</li>
+        <li>São Paulo — República</li>
+        <li>Conforme disponibilidade de agenda</li>
+      </ul>
+    </div>
+    <div class="tat-bloco tat-bloco-b">
+      <div class="tat-label">Como funciona</div>
+      <ul class="tat-lista">
+        <li>Contato por WhatsApp ou Instagram</li>
+        <li>Conversa sobre ideia, corpo e intenção</li>
+        <li>Arte desenvolvida especificamente para você</li>
+        <li>Orçamento sob consulta</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tat-contato">
+    <a href="https://wa.me/5521981843871" target="_blank" class="btn btn-bio">WhatsApp</a>
+    <a href="https://instagram.com/travatatua_ttt" target="_blank" class="btn btn-fantasma">@travatatua_ttt</a>
+  </div>
+</section>
+
+<section class="secao" id="registros">
+  <div class="secao-tag" style="color:var(--luz);">Arquivo de passagens</div>
+  <h2 class="secao-titulo" style="color:var(--osso);">Regist<em style="color:var(--luz);">ros</em></h2>
+
+  <p class="corpo">A Groteixca existe em movimento. Feiras, performances, coleções, parcerias — o universo transborda para os territórios humanos quando menos se espera.</p>
+
+  <div class="registro-destaque">
+    <div class="registro-destaque-img"><img src="imgs/registro-sangue-coletivo.jpg" alt="Coleção Sangue"></div>
+    <div class="registro-destaque-corpo">
+      <div class="registro-destaque-tag">Primeira coleção experimental</div>
+      <div class="registro-destaque-nome">Sangue</div>
+      <div class="registro-destaque-desc">Desenvolvida durante imersão de três meses com o Capacitrans — TransFormando Moda III, com profissionais trans e PCDs. Coleção para incomodar os básicos, exaltar o corpo que transborda: gordo, sensual, livre, originário, marginal. Conquistou o 3° lugar como trabalho em destaque.</div>
+      <div class="registro-destaque-nota">Peças da coleção, como o colete "Sangue de Exu tem poder", estão disponíveis para venda ou aluguel. Consulte valores.</div>
+      <a href="#contato" class="btn btn-fantasma">Consultar peças</a>
+    </div>
+  </div>
+
+  <div class="registros-grid">
+
+    <div class="registro-card">
+      <div class="registro-card-img"><img src="imgs/registro-shell-figurinos.jpg" alt="Figurinos FormAção & Cidadania"></div>
+      <div class="registro-card-corpo">
+        <div class="registro-card-tag">Shell — FormAção &amp; Ação e Cidadania</div>
+        <div class="registro-card-nome">Criaturas Saídas do Universo</div>
+        <div class="registro-card-desc">Dois figurinos em material plástico reciclado: a Criatura do Futuro, feita de fios e restos eletrônicos, e a Agente do Kaos, em plástico translúcido holográfico.</div>
+      </div>
+    </div>
+
+    <div class="registro-card">
+      <div class="registro-card-img"><img src="imgs/registro-arara-halloween.jpg" alt="Feira Arara Consciente — Halloween"></div>
+      <div class="registro-card-corpo">
+        <div class="registro-card-tag">Set/2025 — UFF, Niterói</div>
+        <div class="registro-card-nome">Feira Arara Consciente — Edição Halloween</div>
+        <div class="registro-card-desc">Banca com máscaras esculpidas, colares e brincos. Espaço de troca, não só de venda.</div>
+      </div>
+    </div>
+
+    <div class="registro-card">
+      <div class="registro-card-img"><img src="imgs/registro-arara-maio.jpg" alt="Feira Arara Consciente — Maio"></div>
+      <div class="registro-card-corpo">
+        <div class="registro-card-tag">Mai/2025 — UFF, Niterói</div>
+        <div class="registro-card-nome">Feira Arara Consciente</div>
+        <div class="registro-card-desc">Campus Gragoatá. Bestiário exposto entre brincos, colares e os primeiros monstrinhos de biscuit.</div>
+      </div>
+    </div>
+
+    <div class="registro-card">
+      <div class="registro-card-img"><img src="imgs/registro-industrial-hard-club.jpg" alt="Industrial Hard Club, São Paulo"></div>
+      <div class="registro-card-corpo">
+        <div class="registro-card-tag">Out/2025 — Rua Augusta, São Paulo</div>
+        <div class="registro-card-nome">Industrial Hard Club</div>
+        <div class="registro-card-desc">Aniversário do clube. Parceria com @ataldavidal, artista da Zona Leste de São Paulo.</div>
+      </div>
+    </div>
+
+    <div class="registro-card">
+      <div class="registro-card-img"><img src="imgs/registro-solar-jambeiro.jpg" alt="Solar do Jambeiro"></div>
+      <div class="registro-card-corpo">
+        <div class="registro-card-tag">Solar do Jambeiro</div>
+        <div class="registro-card-nome">Músicas para Dançar</div>
+        <div class="registro-card-desc">Máscara de chifres em cena num evento ao ar livre, entre feira e festa.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="registros-nota">Mais registros em @groteixca — leitura do feed de baixo para cima.</p>
+</section>
+
+<section class="secao" id="contato">
+  <div class="secao-tag" style="color:var(--bio);">Entrar no organismo</div>
+  <h2 class="secao-titulo" style="color:var(--osso);">Conta<em style="color:var(--bio);">to</em></h2>
+
+  <p class="corpo">Para comprar artefatos, encomendar peças, consultar a coleção Sangue, falar sobre tatuagem ou simplesmente entrar em contato com o universo.</p>
+
+  <div class="contato-grid">
+
+    <a href="https://wa.me/5521981843871" target="_blank" class="contato-link">
+      <div class="contato-bloco">
+        <div class="contato-tipo">WhatsApp</div>
+        <div class="contato-valor">+55 (21) 9 8184-3871</div>
+        <div class="contato-desc">Compras, encomendas, tatuagem e aluguel de peças. Resposta mais rápida aqui.</div>
+      </div>
+    </a>
+
+    <a href="https://instagram.com/groteixca" target="_blank" class="contato-link">
+      <div class="contato-bloco">
+        <div class="contato-tipo">Instagram — universo</div>
+        <div class="contato-valor">@groteixca</div>
+        <div class="contato-desc">Feed como HQ — leia de baixo para cima. Artefatos, quadrinhos, universo.</div>
+      </div>
+    </a>
+
+    <a href="https://instagram.com/travatatua_ttt" target="_blank" class="contato-link">
+      <div class="contato-bloco">
+        <div class="contato-tipo">Instagram — tatuagem (Kore)</div>
+        <div class="contato-valor">@travatatua_ttt</div>
+        <div class="contato-desc">Magia do Caos, máquina, mais de 13 anos de trabalho.</div>
+      </div>
+    </a>
+
+    <a href="https://instagram.com/criacriat1vo" target="_blank" class="contato-link">
+      <div class="contato-bloco">
+        <div class="contato-tipo">Instagram — figurino</div>
+        <div class="contato-valor">@criacriat1vo</div>
+        <div class="contato-desc">Customização, upcycling e produção de figurino.</div>
+      </div>
+    </a>
+
+    <div class="contato-bloco">
+      <div class="contato-tipo">PIX</div>
+      <div class="contato-valor" style="font-size:11px;">groteixcainfernus@gmail.com</div>
+      <div class="contato-desc">Para pagamento após combinação via WhatsApp ou Instagram.</div>
+    </div>
+
+    <div class="contato-bloco">
+      <div class="contato-tipo">Atendimento</div>
+      <div class="contato-valor">Niterói · Rio de Janeiro · São Paulo</div>
+      <div class="contato-desc">Feiras, sessões de tatuagem e entregas pessoais nessas três praças.</div>
+    </div>
+
+  </div>
+</section>
+
+<div id="nucleo">
+  <div class="frase-nucleo">
+    quem carrega um artefato entra no organismo.
+    <span>não é consumo — é pertencimento.</span>
+    <em>a Groteixca escolhe quem a carrega.</em>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-marca">Groteixca — Niterói, Brasil — Universo transmídia</div>
+  <div class="footer-nota">Este universo ainda está nascendo. O que existe aqui é o que existe agora.</div>
+  <div class="footer-redes">
+    <a href="https://instagram.com/groteixca" target="_blank" class="footer-rede">@groteixca</a>
+    <a href="https://instagram.com/travatatua_ttt" target="_blank" class="footer-rede">@travatatua_ttt</a>
+    <a href="https://instagram.com/criacriat1vo" target="_blank" class="footer-rede">@criacriat1vo</a>
+  </div>
+</footer>
+
+</body>
+</html>
